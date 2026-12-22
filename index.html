@@ -1,0 +1,2094 @@
+html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DENTAL NOVA — Демо-сайт стоматологической клиники | STKRUPTON</title>
+  <meta name="description" content="Демонстрационный многостраничный сайт стоматологической клиники DENTAL NOVA (портфолио STKRUPTON)." />
+
+  <!-- Google Fonts: Montserrat & Roboto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy: #10243A;
+      --navy-mid: #163250;
+      --navy-dark: #0B1929;
+      --turquoise: #24B6A8;
+      --turquoise-hover: #1E9E92;
+      --white: #FFFFFF;
+      --aqua: #E7F7F6;
+      --bg-light: #F8FAFC;
+      --border: #E2E8F0;
+      --text-main: #10243A;
+      --text-muted: #475569;
+      --text-light: #64748B;
+      --shadow-sm: 0 2px 8px rgba(16, 36, 58, 0.05);
+      --shadow-md: 0 10px 28px rgba(16, 36, 58, 0.08);
+      --shadow-lg: 0 20px 50px rgba(16, 36, 58, 0.16);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+      --font-heading: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-main);
+      background-color: var(--white);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: var(--font-heading);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Demo Banner */
+    .demo-bar {
+      background-color: var(--navy-dark);
+      color: var(--aqua);
+      font-size: 12px;
+      padding: 8px 16px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .demo-bar-inner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 0;
+      text-align: left;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .brand-wordmark span {
+      color: var(--turquoise);
+    }
+
+    .brand-wordmark.light {
+      color: var(--white);
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-link {
+      position: relative;
+      background: none;
+      border: none;
+      padding: 8px 2px;
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(16, 36, 58, 0.8);
+      cursor: pointer;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--turquoise);
+    }
+
+    .nav-link.active {
+      font-weight: 600;
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      border-radius: var(--radius-full);
+      background-color: var(--turquoise);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 12px 24px;
+      border-radius: var(--radius-full);
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--turquoise);
+      color: var(--white);
+      box-shadow: 0 6px 18px rgba(36, 182, 168, 0.28);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--turquoise-hover);
+      box-shadow: 0 8px 24px rgba(36, 182, 168, 0.36);
+    }
+
+    .btn-navy {
+      background-color: var(--navy);
+      color: var(--white);
+    }
+
+    .btn-navy:hover {
+      background-color: var(--navy-mid);
+    }
+
+    .btn-glass {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-glass:hover {
+      background-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-outline {
+      background-color: var(--bg-light);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      width: 100%;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--turquoise);
+      border-color: var(--turquoise);
+      color: var(--white);
+    }
+
+    .header-book-btn {
+      display: none;
+      padding: 10px 20px;
+    }
+
+    .hamburger-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 12px 20px 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .mobile-menu.open {
+      display: block;
+    }
+
+    .mobile-nav-link {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px 16px;
+      margin-bottom: 4px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: none;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .mobile-nav-link.active,
+    .mobile-nav-link:hover {
+      background-color: var(--aqua);
+      color: var(--turquoise);
+      font-weight: 600;
+    }
+
+    /* Main / SPA Sections */
+    main {
+      flex: 1;
+    }
+
+    @keyframes pageFade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-section {
+      display: none;
+      animation: pageFade 0.3s ease-out;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    /* Section Header */
+    .section-pad {
+      padding: 48px 0 64px;
+    }
+
+    .bg-soft {
+      background-color: var(--bg-light);
+      min-height: 70vh;
+    }
+
+    .bg-aqua-soft {
+      background-color: #EDF8F7;
+      min-height: 70vh;
+    }
+
+    .section-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: var(--radius-full);
+      background: var(--aqua);
+      color: var(--turquoise);
+      font-family: var(--font-heading);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+
+    .section-badge.white {
+      background: var(--white);
+      border: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 640px;
+    }
+
+    .section-head-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #10243A 0%, #132B45 55%, #163250 100%);
+      color: var(--white);
+      padding: 48px 0 96px;
+      overflow: hidden;
+    }
+
+    .hero-glow-1 {
+      position: absolute;
+      top: -120px;
+      right: -80px;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(36, 182, 168, 0.28) 0%, rgba(36, 182, 168, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-glow-2 {
+      position: absolute;
+      bottom: 20px;
+      left: -120px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(36, 182, 168, 0.16) 0%, rgba(36, 182, 168, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--aqua);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--turquoise);
+    }
+
+    .hero-title {
+      font-size: clamp(30px, 5vw, 50px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .hero-title span {
+      color: var(--turquoise);
+    }
+
+    .hero-text {
+      font-size: 16px;
+      color: #CBD5E1;
+      max-width: 540px;
+      margin-bottom: 28px;
+      line-height: 1.65;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: var(--shadow-lg);
+      background: #163250;
+      aspect-ratio: 4 / 3;
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-card-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      background: linear-gradient(135deg, #163250 0%, #10243A 100%);
+      color: var(--aqua);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .hero-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(16, 36, 58, 0.58) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .glass-badge {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+    }
+
+    .glass-badge-top {
+      top: 16px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--white);
+    }
+
+    .glass-badge-bottom {
+      bottom: 16px;
+      left: 16px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(255, 255, 255, 1);
+      color: var(--navy);
+    }
+
+    .glass-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .glass-icon.teal {
+      background: var(--turquoise);
+      color: var(--white);
+    }
+
+    .glass-icon.aqua {
+      background: var(--aqua);
+      color: var(--turquoise);
+    }
+
+    .glass-title {
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .glass-sub {
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .hero-wave {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      line-height: 0;
+      pointer-events: none;
+    }
+
+    .hero-wave svg {
+      width: 100%;
+      height: 54px;
+      display: block;
+    }
+
+    /* Advantage Cards under Hero */
+    .advantages-section {
+      padding: 40px 0 64px;
+      background: var(--white);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .adv-card {
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .adv-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--turquoise);
+      background: var(--white);
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--aqua);
+      color: var(--turquoise);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .adv-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .adv-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .service-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--turquoise);
+    }
+
+    .service-card h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .tag.aqua {
+      background: var(--aqua);
+      border-color: transparent;
+      color: var(--navy);
+    }
+
+    .service-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    /* Bento Grid (About) */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .bento-card {
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 200px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bento-navy {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .bento-aqua {
+      background: var(--aqua);
+      color: var(--navy);
+      border: 1px solid rgba(36, 182, 168, 0.25);
+    }
+
+    .bento-teal {
+      background: var(--turquoise);
+      color: var(--white);
+    }
+
+    .bento-white {
+      background: var(--white);
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .bento-card h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .bento-card p {
+      font-size: 14px;
+      line-height: 1.6;
+      opacity: 0.92;
+    }
+
+    /* Doctors */
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .doctor-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .doctor-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .avatar-ring {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 18px;
+      border-radius: 22px;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--navy), var(--turquoise));
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 19px;
+      background: var(--aqua);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--turquoise);
+    }
+
+    .avatar-code {
+      font-family: var(--font-heading);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    .doctor-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .doctor-role {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--turquoise);
+      margin: 4px 0 10px;
+    }
+
+    .doctor-note {
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    /* Notice Banner */
+    .notice-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      color: #78350F;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    /* Prices Table */
+    .table-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead tr {
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--font-heading);
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 16px 20px;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #F1F5F9;
+      font-size: 14px;
+      transition: background-color 0.15s ease;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: rgba(231, 247, 246, 0.5);
+    }
+
+    .price-val {
+      font-weight: 700;
+      color: var(--turquoise);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .btn-table {
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      border: none;
+      background: var(--aqua);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-table:hover {
+      background: var(--turquoise);
+      color: var(--white);
+    }
+
+    /* Contacts */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--white);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-light);
+    }
+
+    .contact-value {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    .map-placeholder {
+      position: relative;
+      min-height: 320px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(36, 182, 168, 0.35);
+      background-color: #D7ECEA;
+      background-image:
+        linear-gradient(to right, rgba(36, 182, 168, 0.28) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(36, 182, 168, 0.28) 1px, transparent 1px);
+      background-size: 40px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .map-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      text-align: center;
+      max-width: 340px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--white);
+    }
+
+    .map-pin-circle {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--turquoise);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Booking Form */
+    .form-wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-light);
+      color: var(--navy);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .form-control:focus {
+      background: var(--white);
+      border-color: var(--turquoise);
+      box-shadow: 0 0 0 3px rgba(36, 182, 168, 0.18);
+    }
+
+    .form-control.error {
+      border-color: #EF4444;
+      background: #FEF2F2;
+    }
+
+    .error-msg {
+      display: none;
+      font-size: 12px;
+      color: #DC2626;
+      margin-top: 5px;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    .form-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 14px;
+    }
+
+    .booking-success {
+      display: none;
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .booking-success.visible {
+      display: block;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: var(--aqua);
+      color: var(--turquoise);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .summary-box {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      text-align: left;
+      max-width: 420px;
+      margin: 20px auto;
+      font-size: 14px;
+    }
+
+    .summary-box p {
+      margin-bottom: 6px;
+    }
+
+    .summary-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy);
+      color: var(--white);
+      padding: 40px 0 28px;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+    }
+
+    .footer-link {
+      background: none;
+      border: none;
+      color: #CBD5E1;
+      font-size: 14px;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--turquoise);
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+      color: #94A3B8;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(16, 36, 58, 0.65);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      position: relative;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      max-width: 500px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      animation: pageFade 0.25s ease-out;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-light);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: #F1F5F9;
+      color: var(--navy);
+    }
+
+    .modal-duration {
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      margin: 18px 0 22px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .header-book-btn {
+        display: inline-flex;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .doctors-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .form-card {
+        padding: 40px;
+      }
+      .modal-actions {
+        flex-direction: row;
+      }
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .desktop-nav {
+        display: flex;
+      }
+      .hamburger-btn {
+        display: none;
+      }
+      .hero {
+        padding: 72px 0 124px;
+      }
+      .hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 48px;
+      }
+      .hero-wave svg {
+        height: 76px;
+      }
+      .section-head-row {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .doctors-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .bento-grid {
+        grid-template-columns: repeat(12, 1fr);
+      }
+      .bento-span-5 {
+        grid-column: span 5;
+      }
+      .bento-span-7 {
+        grid-column: span 7;
+      }
+      .contacts-grid {
+        grid-template-columns: 5fr 7fr;
+      }
+      .footer-top {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Demo Bar -->
+  <div class="demo-bar">
+    <div class="demo-bar-inner">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#24B6A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+      <span>Демонстрационный проект портфолио STKRUPTON — не является действующей стоматологической клиникой</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Logo #1 Vector SVG -->
+      <button type="button" class="brand-btn" onclick="navigateTo('home')" aria-label="DENTAL NOVA — На главную">
+        <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M49 24C42 18 28 16 21 25C13 35 16 54 21 71C24 81 30 88 35 87C40 86 41 72 46 66" stroke="#10243A" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M51 24C58 18 72 16 79 25C82 29 83.5 34.5 84 40.5M83.5 52C82 60 80 67 78 73C75 82 69 88 64 87C59 86 58 72 52 65C49.5 62.5 47.5 63.5 46 66" stroke="#24B6A8" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M68 29L70.8 40.2L82 43L70.8 45.8L68 57L65.2 45.8L54 43L65.2 40.2L68 29Z" fill="#24B6A8" />
+        </svg>
+        <span class="brand-wordmark">DENTAL <span>NOVA</span></span>
+      </button>
+
+      <!-- Desktop Tabs -->
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        <button type="button" class="nav-link active" data-nav="home" onclick="navigateTo('home')">Главная</button>
+        <button type="button" class="nav-link" data-nav="services" onclick="navigateTo('services')">Услуги</button>
+        <button type="button" class="nav-link" data-nav="about" onclick="navigateTo('about')">О клинике</button>
+        <button type="button" class="nav-link" data-nav="doctors" onclick="navigateTo('doctors')">Врачи</button>
+        <button type="button" class="nav-link" data-nav="prices" onclick="navigateTo('prices')">Цены</button>
+        <button type="button" class="nav-link" data-nav="contacts" onclick="navigateTo('contacts')">Контакты</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="header-book-btn" class="btn btn-primary header-book-btn" onclick="navigateTo('appointment')">
+          Записаться
+        </button>
+        <button type="button" class="hamburger-btn" id="hamburger-btn" onclick="toggleMobileMenu()" aria-label="Открыть меню">
+          <svg id="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg id="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none;">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-menu" id="mobile-menu">
+      <button type="button" class="mobile-nav-link active" data-mobile-nav="home" onclick="navigateTo('home')">Главная</button>
+      <button type="button" class="mobile-nav-link" data-mobile-nav="services" onclick="navigateTo('services')">Услуги</button>
+      <button type="button" class="mobile-nav-link" data-mobile-nav="about" onclick="navigateTo('about')">О клинике</button>
+      <button type="button" class="mobile-nav-link" data-mobile-nav="doctors" onclick="navigateTo('doctors')">Врачи</button>
+      <button type="button" class="mobile-nav-link" data-mobile-nav="prices" onclick="navigateTo('prices')">Цены</button>
+      <button type="button" class="mobile-nav-link" data-mobile-nav="contacts" onclick="navigateTo('contacts')">Контакты</button>
+      <div style="margin-top: 10px;">
+        <button type="button" class="btn btn-primary" style="width:100%;" onclick="navigateTo('appointment')">Записаться на приём</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. ГЛАВНАЯ -->
+    <section id="page-home" class="page-section active">
+      <div class="hero">
+        <div class="hero-glow-1"></div>
+        <div class="hero-glow-2"></div>
+
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-pill">
+              <span class="hero-dot"></span>
+              Современная стоматология • Демо-концепт
+            </div>
+            <h1 class="hero-title">
+              Здоровая улыбка — <span>уверенность</span> в каждом дне
+            </h1>
+            <p class="hero-text">
+              Бережный подход, спокойная атмосфера и понятные этапы заботы о здоровье зубов.
+              Демонстрационный многостраничный сайт клиники DENTAL NOVA для портфолио STKRUPTON.
+            </p>
+            <div class="hero-buttons">
+              <button type="button" class="btn btn-primary" onclick="navigateTo('appointment')">
+                Записаться на приём
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+              <button type="button" class="btn btn-glass" onclick="navigateTo('services')">
+                Наши услуги
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="hero-card">
+              <img
+                src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80"
+                alt="Современный стоматологический кабинет (демо)"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hero-card-fallback">
+                <svg width="56" height="56" viewBox="0 0 100 100" fill="none">
+                  <path d="M49 24C42 18 28 16 21 25C13 35 16 54 21 71C24 81 30 88 35 87C40 86 41 72 46 66" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M51 24C58 18 72 16 79 25C82 29 83.5 34.5 84 40.5M83.5 52C82 60 80 67 78 73C75 82 69 88 64 87C59 86 58 72 52 65C49.5 62.5 47.5 63.5 46 66" stroke="#24B6A8" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M68 29L70.8 40.2L82 43L70.8 45.8L68 57L65.2 45.8L54 43L65.2 40.2L68 29Z" fill="#24B6A8" />
+                </svg>
+                <p style="font-family:var(--font-heading);font-weight:700;font-size:18px;">DENTAL NOVA</p>
+                <p style="font-size:13px;opacity:0.8;">Демонстрационная карточка кабинета</p>
+              </div>
+              <div class="hero-card-overlay"></div>
+
+              <div class="glass-badge glass-badge-top">
+                <div class="glass-icon teal">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                </div>
+                <div>
+                  <div class="glass-title">Демо-режим STKRUPTON</div>
+                  <div class="glass-sub">Портфолио-концепт</div>
+                </div>
+              </div>
+
+              <div class="glass-badge glass-badge-bottom">
+                <div class="glass-icon aqua">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                </div>
+                <div>
+                  <div class="glass-title">Современный подход</div>
+                  <div class="glass-sub">Комфорт и внимание к деталям</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-wave">
+          <svg viewBox="0 0 1440 90" fill="none" preserveAspectRatio="none">
+            <path d="M0 40C240 95 480 0 720 40C960 80 1200 10 1440 45V90H0V40Z" fill="#FFFFFF" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- 3 compact advantage cards -->
+      <div class="advantages-section">
+        <div class="container">
+          <div class="grid-3">
+            <div class="adv-card">
+              <div class="icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </div>
+              <h3>Бережный подход</h3>
+              <p>Спокойный приём без спешки, внимание к комфорту взрослых и детей на каждом визите.</p>
+            </div>
+
+            <div class="adv-card">
+              <div class="icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18h8M3 22h18M14 22a7 7 0 1 0 0-14h-1M9 14h2M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2ZM12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>
+              </div>
+              <h3>Современные технологии</h3>
+              <p>Ориентир на цифровую диагностику, аккуратность в деталях и чистую визуальную среду.</p>
+            </div>
+
+            <div class="adv-card">
+              <div class="icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <h3>Прозрачный план</h3>
+              <p>Понятное обсуждение этапов процедур, сроков и ориентировочной стоимости до начала лечения.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. УСЛУГИ -->
+    <section id="page-services" class="page-section section-pad bg-soft">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <span class="section-badge white">Наши услуги</span>
+            <h1 class="section-title">Комплексная забота о вашей улыбке</h1>
+          </div>
+          <p class="section-subtitle" style="max-width:340px;">
+            Нажмите «Подробнее →», чтобы открыть описание услуги и сразу перейти к записи.
+          </p>
+        </div>
+
+        <div id="services-grid" class="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. О КЛИНИКЕ -->
+    <section id="page-about" class="page-section section-pad">
+      <div class="container">
+        <span class="section-badge">О клинике</span>
+        <h1 class="section-title">Философия спокойной и понятной стоматологии</h1>
+        <p class="section-subtitle">
+          Концепт DENTAL NOVA построен вокруг уважения к пациенту, аккуратного сервиса и открытого диалога.
+          В проекте отсутствуют выдуманные лицензии, награды и медицинские гарантии.
+        </p>
+
+        <div class="bento-grid">
+          <div class="bento-card bento-navy bento-span-5">
+            <div class="icon-box" style="background:rgba(255,255,255,0.12);color:#24B6A8;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18h8M3 22h18M14 22a7 7 0 1 0 0-14h-1M9 14h2M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2ZM12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>
+            </div>
+            <div>
+              <h2>Современный подход</h2>
+              <p>Чистый минималистичный дизайн пространства и фокус на аккуратных методиках диагностики и ухода.</p>
+            </div>
+          </div>
+
+          <div class="bento-card bento-aqua bento-span-7">
+            <div class="icon-box" style="background:#FFFFFF;color:#24B6A8;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div>
+              <h2>Открытый диалог и понятные этапы</h2>
+              <p>Перед любыми процедурами подробно объясняются варианты и последовательность шагов — без сложных терминов и лишней спешки.</p>
+            </div>
+          </div>
+
+          <div class="bento-card bento-teal bento-span-7">
+            <div class="icon-box" style="background:rgba(255,255,255,0.22);color:#FFFFFF;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <div>
+              <h2>Комфорт пациентов</h2>
+              <p>Спокойная атмосфера и деликатный подход, который помогает чувствовать себя уверенно на приёме.</p>
+            </div>
+          </div>
+
+          <div class="bento-card bento-white bento-span-5">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            </div>
+            <div>
+              <h2>Портфолио STKRUPTON</h2>
+              <p>Это демонстрационный макет сайта, созданный для показа UX/UI-дизайна и фронтенд-разработки.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ВРАЧИ -->
+    <section id="page-doctors" class="page-section section-pad bg-soft">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <span class="section-badge white">Команда (демо)</span>
+            <h1 class="section-title">Специалисты клиники</h1>
+          </div>
+          <p class="section-subtitle" style="background:#FFFFFF;border:1px solid var(--border);padding:10px 16px;border-radius:12px;font-size:13px;max-width:340px;">
+            Демонстрационные карточки-заглушки. Не представляют реальных врачей.
+          </p>
+        </div>
+
+        <div id="doctors-grid" class="doctors-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. ЦЕНЫ -->
+    <section id="page-prices" class="page-section section-pad bg-soft">
+      <div class="container" style="max-width: 960px;">
+        <div style="text-align:center;margin-bottom:28px;">
+          <span class="section-badge white">Прайс-лист (пример)</span>
+          <h1 class="section-title">Ориентировочные цены</h1>
+        </div>
+
+        <div class="notice-banner">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <p><strong>Примерные цены:</strong> указанные суммы носят исключительно демонстрационный характер и не являются реальным прайсом клиники.</p>
+        </div>
+
+        <div class="table-card">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Услуга</th>
+                  <th>Направление</th>
+                  <th style="text-align:right;">Демо-стоимость</th>
+                  <th style="text-align:right;"></th>
+                </tr>
+              </thead>
+              <tbody id="prices-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. КОНТАКТЫ -->
+    <section id="page-contacts" class="page-section section-pad bg-aqua-soft">
+      <div class="container">
+        <div class="contacts-grid">
+          <div>
+            <span class="section-badge white">Контакты (демо)</span>
+            <h1 class="section-title">Как нас найти</h1>
+            <p class="section-subtitle">
+              Демонстрационные контактные данные, которые легко заменить на реальные.
+            </p>
+
+            <div class="contact-list">
+              <div class="contact-item">
+                <div class="icon-box" style="margin-bottom:0;width:42px;height:42px;flex-shrink:0;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <div class="contact-label">Адрес</div>
+                  <div class="contact-value">г. Примерный, ул. Демонстрационная, 1</div>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="icon-box" style="margin-bottom:0;width:42px;height:42px;flex-shrink:0;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div>
+                  <div class="contact-label">Телефон</div>
+                  <div class="contact-value">+7 (000) 000-00-00</div>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="icon-box" style="margin-bottom:0;width:42px;height:42px;flex-shrink:0;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div>
+                  <div class="contact-label">Email</div>
+                  <div class="contact-value">demo@dental-nova.example</div>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="icon-box" style="margin-bottom:0;width:42px;height:42px;flex-shrink:0;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div>
+                  <div class="contact-label">Время работы</div>
+                  <div class="contact-value">Пн–Сб: 09:00–20:00</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-placeholder">
+            <div class="map-card">
+              <div class="map-pin-circle">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              </div>
+              <h2 style="font-size:18px;margin-bottom:6px;color:var(--navy);">DENTAL NOVA</h2>
+              <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">
+                Место под интерактивную карту (Яндекс / Google Maps).
+              </p>
+              <button type="button" class="btn btn-primary" style="padding:8px 18px;font-size:12px;" onclick="toggleMapHint()">
+                Показать подсказку
+              </button>
+              <p id="map-hint" style="display:none;font-size:12px;color:var(--text-light);margin-top:10px;">
+                Здесь можно встроить iframe-виджет карты с реальным адресом.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ЗАПИСАТЬСЯ -->
+    <section id="page-appointment" class="page-section section-pad">
+      <div class="container form-wrapper">
+        <div style="text-align:center;margin-bottom:28px;">
+          <span class="section-badge">Онлайн-запись (демо)</span>
+          <h1 class="section-title">Запись на приём</h1>
+          <p class="section-subtitle" style="margin:0 auto;">
+            Интерактивная демонстрационная форма с проверкой полей и автоматической маской телефона.
+          </p>
+        </div>
+
+        <div class="form-card">
+          <form id="booking-form" onsubmit="handleBookingSubmit(event)" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="input-name">Имя *</label>
+                <input id="input-name" type="text" class="form-control" placeholder="Например, Алексей" />
+                <div id="err-name" class="error-msg">Пожалуйста, укажите имя (минимум 2 символа).</div>
+              </div>
+
+              <div class="form-group">
+                <label for="input-phone">Телефон *</label>
+                <input id="input-phone" type="tel" class="form-control" placeholder="+7 (___) ___-__-__" oninput="handlePhoneInput(event)" />
+                <div id="err-phone" class="error-msg">Введите корректный номер: +7 (___) ___-__-__.</div>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="input-service">Выбор услуги</label>
+                <select id="input-service" class="form-control"></select>
+              </div>
+
+              <div class="form-group">
+                <label for="input-date">Желаемая дата *</label>
+                <input id="input-date" type="date" class="form-control" />
+                <div id="err-date" class="error-msg">Выберите желаемую дату приёма.</div>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:22px;">
+              <label for="input-comment">Комментарий (необязательно)</label>
+              <textarea id="input-comment" rows="3" class="form-control" placeholder="Опишите ваш вопрос или удобное время" style="resize:vertical;"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;padding:15px 24px;font-size:15px;border-radius:var(--radius-sm);">
+              Отправить заявку
+            </button>
+            <p class="form-note">Демонстрационная форма STKRUPTON. Реальный сервер не подключён.</p>
+          </form>
+
+          <div id="booking-success" class="booking-success">
+            <div class="success-icon">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <h2 style="font-size:22px;color:var(--navy);margin-bottom:8px;">Форма проверена (демо-режим)</h2>
+            <p style="font-size:14px;color:var(--text-muted);max-width:460px;margin:0 auto;">
+              <strong>Демонстрационный режим STKRUPTON:</strong> сервер не подключён, заявка НЕ отправлена в реальную клинику.
+            </p>
+            <div id="success-summary" class="summary-box"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
+              <button type="button" class="btn btn-navy" onclick="resetBookingForm(true)">Заполнить заново</button>
+              <button type="button" class="btn" style="background:var(--aqua);color:var(--navy);" onclick="navigateTo('home')">На главную</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div style="display:inline-flex;align-items:center;gap:10px;">
+          <svg width="36" height="36" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <path d="M49 24C42 18 28 16 21 25C13 35 16 54 21 71C24 81 30 88 35 87C40 86 41 72 46 66" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M51 24C58 18 72 16 79 25C82 29 83.5 34.5 84 40.5M83.5 52C82 60 80 67 78 73C75 82 69 88 64 87C59 86 58 72 52 65C49.5 62.5 47.5 63.5 46 66" stroke="#24B6A8" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M68 29L70.8 40.2L82 43L70.8 45.8L68 57L65.2 45.8L54 43L65.2 40.2L68 29Z" fill="#24B6A8" />
+          </svg>
+          <span class="brand-wordmark light">DENTAL <span>NOVA</span></span>
+        </div>
+
+        <div class="footer-links">
+          <button type="button" class="footer-link" onclick="navigateTo('home')">Главная</button>
+          <button type="button" class="footer-link" onclick="navigateTo('services')">Услуги</button>
+          <button type="button" class="footer-link" onclick="navigateTo('about')">О клинике</button>
+          <button type="button" class="footer-link" onclick="navigateTo('doctors')">Врачи</button>
+          <button type="button" class="footer-link" onclick="navigateTo('prices')">Цены</button>
+          <button type="button" class="footer-link" onclick="navigateTo('contacts')">Контакты</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Демонстрационный проект портфолио <strong style="color:#FFFFFF;">STKRUPTON</strong>. Не является действующей стоматологической клиникой.</p>
+        <p>© 2026 DENTAL NOVA (Demo)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Service Modal -->
+  <div id="service-modal" class="modal-overlay" onclick="handleModalOverlayClick(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button type="button" class="modal-close" onclick="closeServiceModal()" aria-label="Закрыть окно">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div id="modal-icon" class="icon-box"></div>
+      <h3 id="modal-title" style="font-size:22px;color:var(--navy);margin-bottom:10px;"></h3>
+      <div id="modal-tags" class="tags-row"></div>
+      <p id="modal-desc" style="font-size:14px;color:var(--text-muted);line-height:1.65;"></p>
+      <div class="modal-duration">
+        Длительность: <strong id="modal-duration"></strong>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="modal-book-btn" class="btn btn-primary" style="flex:1;border-radius:var(--radius-sm);">
+          Записаться на эту услугу
+        </button>
+        <button type="button" class="btn" style="background:#F1F5F9;color:var(--text-muted);border-radius:var(--radius-sm);" onclick="closeServiceModal()">
+          Закрыть
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SERVICES = [
+      {
+        id: 'treatment',
+        title: 'Лечение зубов',
+        tags: ['Кариес', 'Каналы', 'Реставрация'],
+        shortDesc: 'Бережное лечение кариеса, пульпита и восстановление естественной анатомии зуба.',
+        fullDesc: 'Комплексная терапевтическая стоматология с применением современной оптики и щадящих материалов. Демонстрационное описание для портфолио STKRUPTON.',
+        duration: '45–90 мин (ориентировочно)',
+        icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>'
+      },
+      {
+        id: 'hygiene',
+        title: 'Профессиональная гигиена',
+        tags: ['Ультразвук', 'Полировка', 'Профилактика'],
+        shortDesc: 'Деликатное удаление налёта и зубного камня, полировка и укрепление эмали.',
+        fullDesc: 'Профилактический комплекс для поддержания здоровья дёсен и свежести дыхания. Включает осмотр, ультразвуковую чистку и рекомендации по домашнему уходу.',
+        duration: '40–60 мин (ориентировочно)',
+        icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>'
+      },
+      {
+        id: 'whitening',
+        title: 'Отбеливание',
+        tags: ['Эстетика', 'Эмаль', 'Защита дёсен'],
+        shortDesc: 'Щадящее осветление оттенка эмали с предварительной защитой дёсен.',
+        fullDesc: 'Контролируемая эстетическая процедура, подбираемая индивидуально после осмотра состояния эмали и консультации.',
+        duration: '60 мин (ориентировочно)',
+        icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>'
+      },
+      {
+        id: 'implantation',
+        title: 'Имплантация',
+        tags: ['3D-планирование', 'Импланты', 'Коронки'],
+        shortDesc: 'Современное восстановление утраченных зубов с предварительным цифровым планированием.',
+        fullDesc: 'Планирование установки имплантатов на основе диагностических снимков с учётом прикуса и индивидуальных особенностей пациента.',
+        duration: 'Индивидуально',
+        icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>'
+      },
+      {
+        id: 'orthodontics',
+        title: 'Ортодонтия',
+        tags: ['Элайнеры', 'Брекеты', 'Прикус'],
+        shortDesc: 'Выравнивание зубного ряда и коррекция прикуса с помощью элайнеров или брекет-систем.',
+        fullDesc: 'Индивидуальный подбор ортодонтических систем для детей и взрослых. Прозрачное планирование этапов коррекции.',
+        duration: 'Консультация ~40 мин',
+        icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>'
+      },
+      {
+        id: 'pediatric',
+        title: 'Детская стоматология',
+        tags: ['Адаптация', 'Молочные зубы', 'Уход'],
+        shortDesc: 'Спокойный приём в дружелюбной атмосфере, профилактика и бережное лечение для детей.',
+        fullDesc: 'Адаптационные визиты без спешки и стресса, обучение правильной гигиене в игровой форме.',
+        duration: '30–45 мин (ориентировочно)',
+        icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h.01M15 12h.01M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><circle cx="12" cy="12" r="10"/></svg>'
+      },
+      {
+        id: 'aesthetic',
+        title: 'Эстетическая стоматология',
+        tags: ['Виниры', 'Форма', 'Естественность'],
+        shortDesc: 'Художественная реставрация, виниры и коррекция формы зубов для гармоничной улыбки.',
+        fullDesc: 'Комплексная работа над формой, оттенком и пропорциями зубов с сохранением естественного вида улыбки.',
+        duration: 'Индивидуально',
+        icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'
+      }
+    ];
+
+    const DOCTORS = [
+      { code: 'DEMO 01', name: 'Демо-специалист А.', role: 'Стоматолог-терапевт', note: 'Карточка-заглушка для портфолио' },
+      { code: 'DEMO 02', name: 'Демо-специалист Б.', role: 'Врач-ортодонт', note: 'Не является реальным врачом' },
+      { code: 'DEMO 03', name: 'Демо-специалист В.', role: 'Хирург-имплантолог', note: 'Карточка-заглушка STKRUPTON' },
+      { code: 'DEMO 04', name: 'Демо-специалист Г.', role: 'Детский стоматолог', note: 'Демонстрационный профиль' }
+    ];
+
+    const PRICES = [
+      { service: 'Первичная консультация и осмотр', category: 'Диагностика', price: '1 500 ₽' },
+      { service: 'Лечение кариеса (1 зуб)', category: 'Терапия', price: 'от 4 500 ₽' },
+      { service: 'Профессиональная гигиена полости рта', category: 'Профилактика', price: '5 000 ₽' },
+      { service: 'Кабинетное отбеливание эмали', category: 'Эстетика', price: '16 000 ₽' },
+      { service: 'Установка имплантата (базовый этап)', category: 'Имплантация', price: 'от 35 000 ₽' },
+      { service: 'Консультация и план ортодонта', category: 'Ортодонтия', price: '2 500 ₽' },
+      { service: 'Адаптационный детский приём', category: 'Детская стоматология', price: '2 000 ₽' },
+      { service: 'Художественная реставрация зуба', category: 'Эстетика', price: 'от 7 500 ₽' }
+    ];
+
+    function initContent() {
+      // Services cards
+      const servicesGrid = document.getElementById('services-grid');
+      const serviceSelect = document.getElementById('input-service');
+
+      servicesGrid.innerHTML = SERVICES.map((s) => `
+        <div class="service-card">
+          <div>
+            <div class="icon-box">${s.icon}</div>
+            <h2>${s.title}</h2>
+            <div class="tags-row">
+              ${s.tags.map((t) => `<span class="tag">${t}</span>`).join('')}
+            </div>
+            <p class="service-desc">${s.shortDesc}</p>
+          </div>
+          <button type="button" class="btn btn-outline" onclick="openServiceModal('${s.id}')">
+            Подробнее →
+          </button>
+        </div>
+      `).join('');
+
+      serviceSelect.innerHTML = SERVICES.map((s) => `<option value="${s.title}">${s.title}</option>`).join('');
+
+      // Doctors cards
+      const doctorsGrid = document.getElementById('doctors-grid');
+      doctorsGrid.innerHTML = DOCTORS.map((d) => `
+        <div class="doctor-card">
+          <div class="avatar-ring">
+            <div class="avatar-inner">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
+              <span class="avatar-code">${d.code}</span>
+            </div>
+          </div>
+          <div class="doctor-name">${d.name}</div>
+          <div class="doctor-role">${d.role}</div>
+          <p class="doctor-note">${d.note}</p>
+        </div>
+      `).join('');
+
+      // Prices table
+      const pricesTbody = document.getElementById('prices-tbody');
+      pricesTbody.innerHTML = PRICES.map((row) => `
+        <tr>
+          <td style="font-weight:500;color:var(--navy);">${row.service}</td>
+          <td style="color:var(--text-light);">${row.category}</td>
+          <td class="price-val">${row.price}</td>
+          <td style="text-align:right;">
+            <button type="button" class="btn-table" onclick="bookService('${row.service}')">Записаться</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-section').forEach((el) => el.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-link').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.nav === pageId);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.mobileNav === pageId);
+      });
+
+      const headerBtn = document.getElementById('header-book-btn');
+      if (pageId === 'appointment') {
+        headerBtn.classList.remove('btn-primary');
+        headerBtn.classList.add('btn-navy');
+      } else {
+        headerBtn.classList.remove('btn-navy');
+        headerBtn.classList.add('btn-primary');
+      }
+
+      closeMobileMenu();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const isOpen = menu.classList.toggle('open');
+      document.getElementById('icon-open').style.display = isOpen ? 'none' : 'block';
+      document.getElementById('icon-close').style.display = isOpen ? 'block' : 'none';
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu').classList.remove('open');
+      document.getElementById('icon-open').style.display = 'block';
+      document.getElementById('icon-close').style.display = 'none';
+    }
+
+    function openServiceModal(id) {
+      const service = SERVICES.find((s) => s.id === id);
+      if (!service) return;
+      document.getElementById('modal-icon').innerHTML = service.icon;
+      document.getElementById('modal-title').textContent = service.title;
+      document.getElementById('modal-tags').innerHTML = service.tags
+        .map((t) => `<span class="tag aqua">${t}</span>`)
+        .join('');
+      document.getElementById('modal-desc').textContent = service.fullDesc;
+      document.getElementById('modal-duration').textContent = service.duration;
+      document.getElementById('modal-book-btn').onclick = () => bookService(service.title);
+      document.getElementById('service-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeServiceModal() {
+      document.getElementById('service-modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function handleModalOverlayClick(e) {
+      if (e.target.id === 'service-modal') closeServiceModal();
+    }
+
+    function bookService(title) {
+      closeServiceModal();
+      const select = document.getElementById('input-service');
+      const exists = Array.from(select.options).some((opt) => opt.value === title);
+      if (!exists) {
+        const opt = document.createElement('option');
+        opt.value = title;
+        opt.textContent = title;
+        select.appendChild(opt);
+      }
+      select.value = title;
+      resetBookingForm(false);
+      navigateTo('appointment');
+    }
+
+    function handlePhoneInput(e) {
+      let digits = e.target.value.replace(/\D/g, '');
+      if (digits.startsWith('8') || digits.startsWith('7')) digits = digits.slice(1);
+      digits = digits.slice(0, 10);
+
+      let formatted = '';
+      if (digits.length > 0) {
+        formatted = '+7 (' + digits.slice(0, 3);
+        if (digits.length >= 3) formatted += ') ';
+        formatted += digits.slice(3, 6);
+        if (digits.length >= 6) formatted += '-';
+        formatted += digits.slice(6, 8);
+        if (digits.length >= 8) formatted += '-';
+        formatted += digits.slice(8, 10);
+      }
+      e.target.value = formatted;
+      document.getElementById('err-phone').classList.remove('visible');
+      e.target.classList.remove('error');
+    }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('input-name');
+      const phoneInput = document.getElementById('input-phone');
+      const serviceInput = document.getElementById('input-service');
+      const dateInput = document.getElementById('input-date');
+      const commentInput = document.getElementById('input-comment');
+
+      const name = nameInput.value.trim();
+      const phone = phoneInput.value;
+      const service = serviceInput.value;
+      const date = dateInput.value;
+      const comment = commentInput.value.trim();
+
+      let isValid = true;
+
+      if (name.length < 2) {
+        document.getElementById('err-name').classList.add('visible');
+        nameInput.classList.add('error');
+        isValid = false;
+      } else {
+        document.getElementById('err-name').classList.remove('visible');
+        nameInput.classList.remove('error');
+      }
+
+      if (phone.replace(/\D/g, '').length !== 11) {
+        document.getElementById('err-phone').classList.add('visible');
+        phoneInput.classList.add('error');
+        isValid = false;
+      } else {
+        document.getElementById('err-phone').classList.remove('visible');
+        phoneInput.classList.remove('error');
+      }
+
+      if (!date) {
+        document.getElementById('err-date').classList.add('visible');
+        dateInput.classList.add('error');
+        isValid = false;
+      } else {
+        document.getElementById('err-date').classList.remove('visible');
+        dateInput.classList.remove('error');
+      }
+
+      if (!isValid) return;
+
+      document.getElementById('success-summary').innerHTML = `
+        <p><span style="color:var(--text-light);">Имя:</span> <strong>${name}</strong></p>
+        <p><span style="color:var(--text-light);">Телефон:</span> <strong>${phone}</strong></p>
+        <p><span style="color:var(--text-light);">Услуга:</span> <strong>${service}</strong></p>
+        <p><span style="color:var(--text-light);">Желаемая дата:</span> <strong>${date}</strong></p>
+        ${comment ? `<p><span style="color:var(--text-light);">Комментарий:</span> ${comment}</p>` : ''}
+      `;
+
+      document.getElementById('booking-form').style.display = 'none';
+      document.getElementById('booking-success').classList.add('visible');
+    }
+
+    function resetBookingForm(clearValues) {
+      document.getElementById('booking-success').classList.remove('visible');
+      document.getElementById('booking-form').style.display = 'block';
+      if (clearValues) {
+        document.getElementById('booking-form').reset();
+      }
+    }
+
+    function toggleMapHint() {
+      const hint = document.getElementById('map-hint');
+      hint.style.display = hint.style.display === 'none' ? 'block' : 'none';
+    }
+
+    document.addEventListener('DOMContentLoaded', initContent);
+  </script>
+</body>
+</html>
